@@ -1,0 +1,35 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: >
+      bash -c "bin/rails db:prepare && bin/rails tailwindcss:build && bin/rails server -b 0.0.0.0"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/rails
+      - bundle:/usr/local/bundle
+      - storage:/rails/storage
+    environment:
+      - RAILS_ENV=development
+    tmpfs:
+      - /rails/tmp/pids
+
+  css:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: >
+      bash -c "bin/rails tailwindcss:watch -- --poll"
+    volumes:
+      - .:/rails
+      - bundle:/usr/local/bundle
+    environment:
+      - RAILS_ENV=development
+    profiles:
+      - css
+
+volumes:
+  bundle:
+  storage:

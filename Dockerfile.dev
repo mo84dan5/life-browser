@@ -1,0 +1,21 @@
+ARG RUBY_VERSION=3.4.8
+FROM docker.io/library/ruby:$RUBY_VERSION-slim
+
+WORKDIR /rails
+
+# Install packages needed for development
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential git libyaml-dev pkg-config \
+      curl sqlite3 && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Install application gems
+COPY vendor/ ./vendor/
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# Default port for Rails dev server
+EXPOSE 3000
+
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]

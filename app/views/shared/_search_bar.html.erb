@@ -1,0 +1,6 @@
+<%= form_with url: root_path, method: :get, class: "mb-6", data: { turbo: false } do %>
+  <div class="flex gap-2">
+    <%= text_field_tag :q, params[:q], placeholder: "キーワードを入力...", class: "flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+    <%= submit_tag "検索", class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer" %>
+  </div>
+<% end %>

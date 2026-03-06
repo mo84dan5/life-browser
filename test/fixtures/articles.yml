@@ -1,0 +1,11 @@
+published_article:
+  title: テスト記事
+  slug: test-article
+  body: "# テスト\n\nこれはテスト記事です。"
+  status: published
+
+draft_article:
+  title: 下書き記事
+  slug: draft-article
+  body: "下書きの内容です。"
+  status: draft

@@ -1,0 +1,4 @@
+one:
+  password_digest: <%= BCrypt::Password.create("testpassword") %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

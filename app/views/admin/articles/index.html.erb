@@ -1,0 +1,58 @@
+<div class="flex items-center justify-between mb-8">
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-white">記事管理</h1>
+  <%= link_to "新規作成", new_admin_article_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+</div>
+
+<%= form_with url: admin_articles_path, method: :get, class: "mb-6", data: { turbo: false } do %>
+  <div class="flex gap-2">
+    <%= text_field_tag :q, params[:q], placeholder: "記事を検索...", class: "flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+    <%= submit_tag "検索", class: "px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 cursor-pointer" %>
+  </div>
+<% end %>
+
+<div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-gray-50 dark:bg-gray-700">
+      <tr>
+        <th class="px-4 py-3 text-left text-sm font-medium text-gray-500 dark:text-gray-300">タイトル</th>
+        <th class="px-4 py-3 text-left text-sm font-medium text-gray-500 dark:text-gray-300">ステータス</th>
+        <th class="px-4 py-3 text-left text-sm font-medium text-gray-500 dark:text-gray-300">タグ</th>
+        <th class="px-4 py-3 text-left text-sm font-medium text-gray-500 dark:text-gray-300">作成日</th>
+        <th class="px-4 py-3 text-right text-sm font-medium text-gray-500 dark:text-gray-300">操作</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+      <% @articles.each do |article| %>
+        <tr class="hover:bg-gray-50 dark:hover:bg-gray-750">
+          <td class="px-4 py-3">
+            <%= link_to article.title, article_path(article), class: "text-blue-600 dark:text-blue-400 hover:underline font-medium" %>
+          </td>
+          <td class="px-4 py-3">
+            <% if article.published? %>
+              <span class="px-2 py-0.5 text-xs rounded-full bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200">公開</span>
+            <% else %>
+              <span class="px-2 py-0.5 text-xs rounded-full bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">下書き</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex flex-wrap gap-1">
+              <% article.tags.each do |tag| %>
+                <span class="px-2 py-0.5 text-xs bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300 rounded-full"><%= tag.name %></span>
+              <% end %>
+            </div>
+          </td>
+          <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400"><%= article.created_at.strftime("%Y-%m-%d") %></td>
+          <td class="px-4 py-3 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <%= button_to article.published? ? "下書きに" : "公開", toggle_status_admin_article_path(article), method: :patch, class: "text-xs px-2 py-1 rounded bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200" %>
+              <%= link_to "編集", edit_admin_article_path(article), class: "text-xs px-2 py-1 rounded bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-200" %>
+              <%= button_to "削除", admin_article_path(article), method: :delete, data: { turbo_confirm: "本当に削除しますか？" }, class: "text-xs px-2 py-1 rounded bg-red-100 dark:bg-red-900 hover:bg-red-200 dark:hover:bg-red-800 text-red-700 dark:text-red-200" %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-8"><%= paginate @articles %></div>

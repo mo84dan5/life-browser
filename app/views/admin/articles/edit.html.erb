@@ -1,0 +1,7 @@
+<div class="mb-6">
+  <%= link_to "&larr; 記事一覧に戻る".html_safe, admin_articles_path, class: "text-blue-600 dark:text-blue-400 hover:underline" %>
+</div>
+
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">記事編集: <%= @article.title %></h1>
+
+<%= render "form", article: @article %>

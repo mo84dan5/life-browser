@@ -1,0 +1,39 @@
+<div class="mb-8">
+  <%= render "shared/search_bar" %>
+
+  <% if @tags.any? %>
+    <div class="flex flex-wrap gap-2 mb-6">
+      <%= link_to "All", root_path, class: "px-3 py-1 rounded-full text-sm #{params[:tag].blank? ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}" %>
+      <% @tags.each do |tag| %>
+        <%= link_to tag.name, root_path(tag: tag.name), class: "px-3 py-1 rounded-full text-sm #{params[:tag] == tag.name ? 'bg-blue-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<% if @articles.any? %>
+  <div class="space-y-6">
+    <% @articles.each do |article| %>
+      <article class="p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+        <%= link_to article_path(article), class: "block" do %>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2"><%= article.title %></h2>
+        <% end %>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-3"><%= article.excerpt %></p>
+        <div class="flex items-center justify-between">
+          <div class="flex flex-wrap gap-2">
+            <% article.tags.each do |tag| %>
+              <%= render "shared/tag_badge", tag: tag, path: root_path(tag: tag.name) %>
+            <% end %>
+          </div>
+          <time class="text-sm text-gray-500 dark:text-gray-400"><%= article.created_at.strftime("%Y-%m-%d") %></time>
+        </div>
+      </article>
+    <% end %>
+  </div>
+
+  <div class="mt-8">
+    <%= paginate @articles %>
+  </div>
+<% else %>
+  <p class="text-gray-500 dark:text-gray-400 text-center py-12">記事がありません</p>
+<% end %>

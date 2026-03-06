@@ -1,0 +1,14 @@
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">タグ一覧</h1>
+
+<% if @tags.any? %>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <% @tags.each do |tag| %>
+      <%= link_to tag_path(tag), class: "p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center" do %>
+        <span class="text-lg font-semibold text-gray-900 dark:text-white"><%= tag.name %></span>
+        <span class="block text-sm text-gray-500 dark:text-gray-400 mt-1">(<%= tag.article_count %> 記事)</span>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-gray-500 dark:text-gray-400 text-center py-12">タグがありません</p>
+<% end %>

@@ -1,0 +1,55 @@
+<div class="mb-6">
+  <%= link_to "&larr; 記事一覧に戻る".html_safe, root_path, class: "text-blue-600 dark:text-blue-400 hover:underline" %>
+</div>
+
+<div class="flex gap-8">
+  <article class="flex-1 min-w-0">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><%= @article.title %></h1>
+      <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <time><%= @article.created_at.strftime("%Y-%m-%d") %></time>
+        <% if @article.updated_at > @article.created_at + 1.minute %>
+          <span>(更新: <%= @article.updated_at.strftime("%Y-%m-%d") %>)</span>
+        <% end %>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <% @article.tags.each do |tag| %>
+          <%= render "shared/tag_badge", tag: tag, path: tag_path(tag) %>
+        <% end %>
+      </div>
+      <% if @article.draft? %>
+        <span class="inline-block mt-2 px-2 py-1 text-xs bg-yellow-200 dark:bg-yellow-800 text-yellow-800 dark:text-yellow-200 rounded">下書き</span>
+      <% end %>
+    </header>
+
+    <div class="prose prose-lg max-w-none">
+      <%= @rendered_body %>
+    </div>
+
+    <% if admin_signed_in? %>
+      <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700">
+        <%= link_to "編集", edit_admin_article_path(@article), class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+      </div>
+    <% end %>
+  </article>
+
+  <% if @toc.present? %>
+    <aside class="hidden lg:block w-64 shrink-0">
+      <nav class="sticky top-20 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+        <h3 class="font-bold text-sm text-gray-900 dark:text-white mb-3">目次</h3>
+        <div class="text-sm text-gray-600 dark:text-gray-400 space-y-1 toc-nav">
+          <%= @toc %>
+        </div>
+      </nav>
+    </aside>
+  <% end %>
+</div>
+
+<% if @toc.present? %>
+  <details class="lg:hidden mb-6 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
+    <summary class="font-bold text-sm cursor-pointer">目次</summary>
+    <div class="mt-2 text-sm text-gray-600 dark:text-gray-400 toc-nav">
+      <%= @toc %>
+    </div>
+  </details>
+<% end %>

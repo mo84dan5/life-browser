@@ -1,0 +1,7 @@
+published_ruby:
+  article: published_article
+  tag: ruby
+
+published_rails:
+  article: published_article
+  tag: rails
